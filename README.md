@@ -34,7 +34,11 @@ The bridge sections (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesCompa
 
 ---
 
-## Scope & Foundational Boundaries
+## Verification & Scope
 
-* **Verified in Lean**: modular multiverse/complexity classes, threshold fragility and parity flips, Pauli/chirality matrix identities and sign uniqueness, positive gap $2\varepsilon > 0$ and ground-state value `1`, order-filtered invariance, asymptotic convergence to `1`, and explicit bridge theorems.
-* **Conceptual & set-theoretic scope**: `Model` is treated as an opaque type in the core development rather than constructed internally inside $\mathrm{ZFC}$ or $\mathrm{MK}$, and bridge theorems connect established statements across regimes rather than deriving one regime from the other by a single direct identification.
+* **Compilation status**: The formalization in Lean 4 compiles with **0 errors** (and without `sorry`), using isolated sections and explicit parameters to avoid typeclass diamonds.
+* **What is formalized in Lean**:
+  * Classical multiverse, complexity, and threshold fragility results (`CH_fragile_final`, `ch_deltaFalse_ae`), plus the non-stabilizing parity example (`DeltaLogic.ParityCounterexample`).
+  * Non-commutative / chiral results (`Step1_VectorAIR_To_AOT` through `Step4_ChiralGroundStateCH`, `DeltaLogicBridgeConsolidation`, and concrete steps `21–25`), including positive energy gap ($\Delta E = 2\varepsilon > 0$), unit ground-state value ($\mathrm{Tr}(\rho_\infty^+ \hat{A}_{\mathrm{CH}}) = 1$), order-filtered invariance, and asymptotic convergence to $1$.
+  * Explicit bridge theorems connecting the layers (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesComparisonBridge`, `ChiralFilterBridge`, `ConcreteSetTheoreticBridge`, and `ChiralAsymptoticLimitBridge`).
+* **Theoretical & foundational scope**: `Model` is treated as an opaque type rather than constructed internally inside $\mathrm{ZFC}$ or $\mathrm{MK}$, and bridge theorems connect established statements across regimes rather than deriving one regime from the other by a single direct identification.
