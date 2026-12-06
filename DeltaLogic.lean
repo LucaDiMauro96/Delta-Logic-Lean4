@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Measure.Map
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Order.Filter.Basic
 
+
 /-!
 # Capitolo 1A: Fondamenta Meta-Teoriche della Δ-Logic
 Formalizzazione della Sezione 1.1 di "Δ-Dynamical Set Theory".
@@ -308,7 +309,7 @@ def CH_from_Hartogs {Model : Type u} [SymbolicMultiverse Model]
 end DeltaLogic
 
 /-!
-# Capitolo 2, Sezioni 2.5 – 2.8 
+# Capitolo 2, Sezioni 2.5 – 2.8
 Δ-dipendenza, soglia, valutazione dinamica, attrattori logici, classificazione.
 -/
 
@@ -3448,3 +3449,102 @@ theorem bridge_ch_to_chiral_ground_state {Model : Type*}
 end ConcreteBridgeStep2
 
 end DeltaLogic
+
+section RegimesComparisonBridge
+
+open Step4_ChiralGroundStateCH
+
+/-- **Parte A (Ponte tra i due regimi su `CH`)**:
+    1. Data la proposizione di falsità quasi-certa `aeFalseProp` lungo le
+       traiettorie (ottenuta dal regime di soglia finita `α < κ` con crescita
+       illimitata fino a `κ`), vale `hFragileAE`;
+    2. Nel quadro dello stato fondamentale chirale con `0 < ε`, il gap energetico
+       è strettamente positivo e la traccia di `rhoGround * chiDiag` vale `1`. -/
+theorem ch_fragile_ae_and_chiral_ground_state
+    {_Model : Type u}
+    (aeFalseProp : Prop)
+    (hFragileAE : aeFalseProp)
+    {ε : ℝ} (hε : 0 < ε) :
+    aeFalseProp ∧ (0 < ε - (- ε) ∧ Matrix.trace (rhoGround * chiDiag) = 1) :=
+  ⟨hFragileAE, CH_true_in_chiral_ground_state hε⟩
+
+end RegimesComparisonBridge
+
+section ChiralFilterBridge
+
+open Step4_ChiralGroundStateCH DeltaLogicBridgeConsolidation
+
+/-- **Parte B (Raccordo stato fondamentale chirale + filtro sotto ordine chirale)**:
+    Collega il gap positivo e la traccia unitaria dello stato fondamentale chirale
+    all'invarianza del valore filtrato a `1` sotto l'ordine chirale ammissibile. -/
+theorem chiral_ground_state_with_filtered_order
+    {ε : ℝ} (hε : 0 < ε)
+    (C : ChiralFilterCH)
+    (hOrd : C.admissibleOrder true false)
+    (hRaw : C.rawCH = 0) :
+    (0 < ε - (- ε) ∧ Matrix.trace (rhoGround * chiDiag) = 1)
+    ∧ (C.rawCH ≠ 1 ∧ C.filteredCH = 1) :=
+  ⟨CH_true_in_chiral_ground_state hε,
+    ch_positive_and_invariant_under_chiral_order C hOrd hRaw⟩
+
+end ChiralFilterBridge
+
+section ConcreteSetTheoreticBridge
+
+/-- Modello insiemistico/ordinale giocattolo concreto su `ℕ`: ogni numero naturale
+    rappresenta uno stadio di complessità crescente `α₀ + n`. -/
+def concreteStageOrdinal (base : Ordinal.{u}) (n : ℕ) : Ordinal.{u} :=
+  base + (n : Ordinal.{u})
+
+/-- Monotonia esplicita della complessità lungo gli stadi `n ≤ m`. -/
+lemma concreteStageOrdinal_mono (base : Ordinal.{u}) {n m : ℕ} (hnm : n ≤ m) :
+    concreteStageOrdinal base n ≤ concreteStageOrdinal base m := by
+  unfold concreteStageOrdinal
+  induction hnm with
+  | refl => exact le_rfl
+  | step _ ih =>
+    refine le_trans ih ?_
+    change _ ≤ base + ((_ + 1 : ℕ) : Ordinal.{u})
+    rw [Nat.cast_add, Nat.cast_one, ← add_assoc]
+    exact le_add_of_nonneg_right zero_le_one
+
+/-- Crescita illimitata esplicita: per qualunque ordinale `α` (con `base ≤ α` o `α` piccolo),
+    mostriamo che se una proprietà vale solo sotto una soglia finita `α₀ + k`, allora
+    dal passo `k` in poi è sempre falsa (`¬ prop m`). -/
+theorem concrete_fragile_above_threshold
+    (base : Ordinal.{u}) (k : ℕ)
+    (prop : ℕ → Prop)
+    (hPropIff : ∀ m : ℕ, prop m ↔ concreteStageOrdinal base m < concreteStageOrdinal base k) :
+    ∀ m : ℕ, k ≤ m → ¬ prop m := by
+  intro m hkm hPm
+  have hLt : concreteStageOrdinal base m < concreteStageOrdinal base k := (hPropIff m).mp hPm
+  have hGe : concreteStageOrdinal base k ≤ concreteStageOrdinal base m :=
+    concreteStageOrdinal_mono base hkm
+  exact not_lt_of_ge hGe hLt
+
+end ConcreteSetTheoreticBridge
+
+section ChiralAsymptoticLimitBridge
+
+open Filter Topology Step4_ChiralGroundStateCH
+
+/-- Ponte diretto tra lo stato fondamentale chirale (`CH_true_in_chiral_ground_state`)
+    e la convergenza asintotica a `(1 : ℝ)` di una successione `chVal : ℕ → ℝ`
+    che dista da `1` per un termine di errore `err : ℕ → ℝ` infinitesimo. -/
+theorem chiral_ground_state_implies_tendsto_one
+    {ε : ℝ} (hε : 0 < ε)
+    (chVal err : ℕ → ℝ)
+    (hSplit : ∀ n : ℕ, chVal n = (1 : ℝ) - err n)
+    (hErrZero : Tendsto err atTop (nhds (0 : ℝ))) :
+    (0 < ε - (- ε) ∧ Matrix.trace (rhoGround * chiDiag) = 1)
+    ∧ Tendsto chVal atTop (nhds (1 : ℝ)) := by
+  refine ⟨CH_true_in_chiral_ground_state hε, ?_⟩
+  have hDiff : Tendsto (fun n => (1 : ℝ) - err n) atTop (nhds ((1 : ℝ) - 0)) :=
+    tendsto_const_nhds.sub hErrZero
+  have hEq : (fun n => (1 : ℝ) - err n) = chVal := by
+    funext n
+    exact (hSplit n).symm
+  rw [hEq] at hDiff
+  simpa using hDiff
+
+end ChiralAsymptoticLimitBridge
