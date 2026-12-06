@@ -1,35 +1,36 @@
-# Δ-Logic: Formalization in Lean 4
+# $\Delta$-Dynamical Set Theory & $\Delta$-Quantum Logic (Lean 4)
 
-Formalization in **Lean 4** of **Δ-Dynamical Set Theory**, a research framework developed across four monographs by Luca Di Mauro that reinterprets mathematical truth—and specifically the **Continuum Hypothesis (`CH`)**—as a dynamical process rather than a static fact[cite: 4, 5].
-
-## Where Is This Going? (The Big Picture in Plain Words)
-
-In standard set theory (`ZFC`), the **Continuum Hypothesis (`CH`)** is *independent*: `ZFC` neither proves nor disproves it, and different mathematical universes can disagree on whether `CH` is true or false.
-
-This repository formalizes an alternative way to look at the problem:
-1. **Truth as a trajectory, not a snapshot:** Instead of asking *"Is `CH` true in a single frozen universe?"*, we watch how truth behaves along sequences of forcing extensions (steps that grow a universe and add new mathematical objects), treating an infinite sequence of steps like a **dynamical system**[cite: 5, 6].
-2. **Attractors instead of static votes:** Along a typical trajectory, does a statement settle down to true (`1`), settle down to false (`0`), or keep oscillating forever? Those long-term limit behaviors are called **attractors**[cite: 5].
-3. **Two different regimes—and a sharp twist:**
-   - **Classical / commutative view:** As complexity grows along a trajectory, `CH` breaks down ("fragile" truth) and ends up false almost surely—while some statements (like a "parity" test) keep flipping back and forth without ever settling.
-   - **Quantum / non-commutative view:** When two kinds of universe-building steps do **not** commute (their order matters, just like rotations or quantum operators) and time/complexity has a strict direction (`AIR` → `AOT`), symmetry breaks and picks out a preferred ground state where `CH` holds (`Tr(ρ∞⁺ Â_CH) = 1`).
-
-In short: **this project shows how the fate of `CH` changes from "fragile/false" in a classical-style complexity dynamics to "selected/true" in a non-commutative, chiral quantum-like dynamics**, and verifies the key logical and algebraic steps in Lean 4.
+A modular **Lean 4** formalization of the core mathematical architecture developed for **$\Delta$-Dynamical Set Theory** ($\Delta$-ALM) and **$\Delta$-Quantum Logic** ($\Delta$-QL), centered on how the **Continuum Hypothesis ($\mathrm{CH}$)** behaves across classical threshold regimes, non-stabilizing dynamics, and non-commutative chiral quantum states.
 
 ---
 
-## Why Δ-Logic? (Foundational Context)
+## Core of the Theory Proven in `Delta-Logic.txt`
 
-Since Gödel (1940) and Cohen (1963) proved the independence of `CH` from `ZFC`, foundational debates have mostly split into two camps:
-- **Static multiverse pluralism:** All consistent extensions are treated as equally valid, with no single canonical truth value for `CH`.
-- **Static axiom search:** Truth is sought by adding a single fixed axiom or canonical inner/outer model.
+Rather than treating $\mathrm{CH}$ as a static statement in isolation, the formalization in `Delta-Logic.txt` proves the structural mechanics of two regimes and connects them through explicit, diamond-free bridge theorems:
 
-**Δ-Logic** explores a third, dynamical route formulated in **Morse–Kelley (`MK`)** class theory over countable transitive models of `ZFC`[cite: 5]: truth is studied through asymptotic attractors in a symbolic shift space equipped with an ergodic, mixing measure (`ARA`) and complexity/irreversibility axioms (`AIR`, `ADF`)[cite: 5, 6].
+### 1. Classical Threshold Fragility (`DeltaFalse` Under Unbounded Growth Above a Threshold)
+In the classical multiverse and complexity layer (`MetaMultiverse`, `SymbolicMultiverse`, `SymbolicMultiverseTrans`, `AdmissibleComplexity`, `CHMultiverse`, `HasCHThreshold`, `ForcingDirectionMultiverseV2`, `ErgodicCHMultiverseV2`), once a trajectory crosses an ordinal threshold $\alpha$ where a threshold property fails, monotonicity along extensions keeps it above $\alpha$ permanently (`eventuallyFalse_of_threshold_reached`). When a trajectory has unbounded complexity up to $\kappa$ (`BoundedUnboundedComplexity`, with $\alpha < \kappa$), it is forced into `DeltaFalse` (`deltaFalse_of_boundedUnbounded`), yielding almost-sure `DeltaFalse` for $\mathrm{CH}$ (`CH_fragile_final` and `ch_deltaFalse_ae`). Alongside threshold stabilization, `DeltaLogic.ParityCounterexample` (`realCount`, `parityFormula`, `flips_after`) demonstrates that a parity formula driven by ongoing real-adding steps can flip infinitely often rather than stabilizing permanently.
+
+### 2. Non-Commutative Chirality, Energy Gap, and Ground-State Value `1`
+In the quantum-chiral layer (`Step1_VectorAIR_To_AOT` through `Step4_ChiralGroundStateCH`, together with `DeltaLogicBridgeConsolidation` and concrete steps `21–25`), the formalization proves the algebraic, spectral, and asymptotic structure of the chiral regime:
+
+* **Vector irreversibility to temporal orientation (`Step1_VectorAIR_To_AOT`)**: lexicographic irreversibility (`VectorAIR`) rules out type-B steps (`typeB_impossible_under_air`), supporting forward ordering (`true` before `false`, i.e., Cohen before Lévy).
+* **Pauli algebra and chirality (`Step2_WeylChirality` & `Step3_UniquenessACH`)**: over $2 \times 2$ complex matrices (`sigmaX`, `sigmaY`, `sigmaZ`, `chiCL`), it proves anti-commutation (`U_C * U_L = - (U_L * U_C)`), Hermiticity (`chi_hermitian`), unit square (`chi_sq_eq_one`), antisymmetry under order reversal (`chi_antisymmetric`), and positive sign uniqueness (`real_eq_one_of_sq_eq_one_and_pos`, `unique_positive_chiral_param`).
+* **Energy gap and unit ground-state value (`Step4_ChiralGroundStateCH`)**: for $\varepsilon > 0$ and energies $E_0 = -\varepsilon$, $E_1 = +\varepsilon$, it proves a strictly positive energy gap (`2 * ε > 0`) and unit ground-state value `1` (`CH_true_in_chiral_ground_state`).
+* **Filtering and asymptotic convergence (`DeltaLogicBridgeConsolidation` & `ChiralAsymptoticLimitBridge`)**: under an admissible chiral order (`admissibleOrder true false`) from an unfiltered value of `0`, the filtered outcome is fixed at `1` (`ch_positive_and_invariant_under_chiral_order`), and sequences of the form `1 - err n` with `err n → 0` converge to `1` (`chiral_ground_state_implies_tendsto_one`).
+
+### 3. Explicit Bridges Without Instance Diamonds
+Rather than conflating classical `DeltaFalse` with quantum `1` or introducing overlapping typeclass instances, the bridge sections (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesComparisonBridge`, `ChiralFilterBridge`, `ConcreteSetTheoreticBridge`, and `ChiralAsymptoticLimitBridge`) connect the two sides explicitly:
+
+* Linking componentwise vector complexity pairs to type-B impossibility (`bridge_vectorComplexity_typeB_impossible`);
+* Pairing model-level $\mathrm{CH}$ assertions with the chiral ground-state theorem (`bridge_ch_to_chiral_ground_state`);
+* Conjoining almost-sure threshold fragility with the chiral ground-state result (`ch_fragile_ae_and_chiral_ground_state`);
+* Combining the chiral ground-state result with order-invariant filtering to `1` (`chiral_ground_state_with_filtered_order`);
+* Proving explicit stage monotonicity on `ℕ` (`concreteStageOrdinal`, `concreteStageOrdinal_mono`, `concrete_fragile_above_threshold`) and asymptotic convergence to `1` (`chiral_ground_state_implies_tendsto_one`).
 
 ---
 
-## What the Four Monographs Cover
+## Scope & Foundational Boundaries
 
-1. **Δ-Dynamical Set Theory (Core):** Meta-multiverse axioms (`ARA`, `AIR`, `ADF`), ordinal Δ-complexity, asymptotic truth attractors, fragility of `CH` under Hartogs complexity vs. infinite threshold under dynamic chain complexity (`C*`), and the Parity Formula counterexample[cite: 5, 6].
-2. **Δ-Modal Dynamical Set Theory (Δ-ML):** Modal operators for asymptotic necessity, probability, residuality, and complexity thresholds (`□_as`, `□_μ`, `□_res`, `□_δ`), plus 0–1 collapse laws[cite: 6].
-3. **Δ-Asymptotic Logic and Measure Theory (Δ-ALM):** Logical observables in `L²(S, μ)`, Koopman operator dynamics, mixing/correlation decay, and crossed-product state representations[cite: 4].
-4. **Δ-Quantum Logic Set Theory (Δ-QL):** Non-commuting forcing generators (`U_C`, `U_L`), chirality operator (`χ̂`), uniqueness of the `CH` observable (`Â_CH = χ̂`), derivation of the Temporal Orientation Axiom (`AOT`) from `AIR`, chiral symmetry breaking (`ΔE = 2ε > 0`), and ground-state selection of `CH` (`Tr(ρ∞⁺ Â_CH) = 1`).
+* **Proven in Lean**: the modular multiverse and complexity structures, threshold-fragility and parity-flipping results, Pauli/chirality matrix identities and sign uniqueness, positive energy gap and unit ground-state value, order-filtered invariance, asymptotic convergence to `1`, and the explicit bridge theorems.
+* **Conceptual / set-theoretic boundary**: `Model` is treated as an opaque type in the core multiverse development rather than constructed internally inside $\mathrm{ZFC}$ or $\mathrm{MK}$, and the bridge theorems connect established results across regimes rather than deriving one regime from the other by a single direct identification.
