@@ -42,3 +42,17 @@ The bridge sections (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesCompa
   * Non-commutative / chiral results (`Step1_VectorAIR_To_AOT` through `Step4_ChiralGroundStateCH`, `DeltaLogicBridgeConsolidation`, and concrete steps `21–25`), including positive energy gap ($\Delta E = 2\varepsilon > 0$), unit ground-state value ($\mathrm{Tr}(\rho_\infty^+ \hat{A}_{\mathrm{CH}}) = 1$), order-filtered invariance, and asymptotic convergence to $1$.
   * Explicit bridge theorems connecting the layers (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesComparisonBridge`, `ChiralFilterBridge`, `ConcreteSetTheoreticBridge`, and `ChiralAsymptoticLimitBridge`).
 * **Theoretical & foundational scope**: `Model` is treated as an opaque type rather than constructed internally inside $\mathrm{ZFC}$ or $\mathrm{MK}$, and bridge theorems connect established statements across regimes rather than deriving one regime from the other by a single direct identification.
+
+## Citation
+
+If you use this Lean 4 formalization or refer to the Δ-Dynamical Set Theory and Δ-Quantum Logic monographs in your research, please cite:
+
+```bibtex
+@misc{dimauro2026deltalogic,
+  author       = {Di Mauro, Luca},
+  title        = {{\(\Delta\)-Dynamical Set Theory \& \(\Delta\)-Quantum Logic: Formalization in Lean 4}},
+  year         = {2026},
+  howpublished \(= {\url{https://github.com}},\)
+  note         = {Includes the formalization of \(\Delta\)-Dynamical Set Theory, \(\Delta\)-Modal Logic, \(\Delta\)-ALM, and \(\Delta\)-Quantum Logic}
+}
+```
