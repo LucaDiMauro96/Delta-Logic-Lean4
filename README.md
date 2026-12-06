@@ -20,8 +20,10 @@ In the non-commutative / chiral layer (`Step1_VectorAIR_To_AOT`–`Step4_ChiralG
 * **Pauli & chirality algebra**: on $2 \times 2$ complex matrices (`sigmaX`, `sigmaY`, `sigmaZ`, `chiCL`), anti-commutation holds (`U_C * U_L = - (U_L * U_C)`), together with Hermiticity (`chi_hermitian`), $\chi^2 = I$ (`chi_sq_eq_one`), order-reversal antisymmetry (`chi_antisymmetric`), and positive unit uniqueness from $\lambda^2 = 1$ and $\lambda > 0 \implies \lambda = 1$ (`real_eq_one_of_sq_eq_one_and_pos`, `unique_positive_chiral_param`).
 * **Energy gap & ground-state value**: for $\varepsilon > 0$ and energies $E_0 = -\varepsilon$, $E_1 = +\varepsilon$, the energy gap satisfies:
   $$\Delta E = E_1 - E_0 = 2\varepsilon > 0$$
-  and the chiral ground-state observable / trace evaluates to $1$ (`CH_true_in_chiral_ground_state`, corresponding to $\mathrm{Tr}(\rho_\infty^+ \hat{A}_{\mathrm{CH}}) = 1$).
+  and the chiral ground-state observable / trace evaluates to $1$ (`CH_true_in_chiral_ground_state`, corresponding to $\mathrm{Tr}(\rho_{\infty^{+}} \hat{A}_{\mathrm{CH}}) = 1$).
 * **Order-filtered invariance & asymptotic limit**: under an admissible chiral order (`admissibleOrder true false`) from an unfiltered value `rawCH = 0`, the filtered value is `1` (`ch_positive_and_invariant_under_chiral_order`), and sequences $1 - \mathrm{err}(n)$ with $\mathrm{err}(n) \to 0$ satisfy $\lim_{n \to \infty} \mathrm{chVal}(n) = 1$ (`chiral_ground_state_implies_tendsto_one`).
+
+* I have formalized in this way a new axiomatic and algebraic architecture—Δ-Logic and Quantum Δ-Logic—in Lean 4, which explains the symmetry mechanism underlying the independence of the Continuum Hypothesis (CH). While CH is asymptotically false ($ℓ_{CH} = 0$) in a commutative/ergodic regime, in a non-commutative regime governed by vectorial irreversibility and logical chirality, symmetry is broken ($ΔE = 2ε > 0$), and CH is uniquely selected in the ground state ($\mathrm{Tr}(\rho_{\infty^{+}} \hat{A}_{\mathrm{CH}}) = 1$).
 
 ### 3. Explicit Bridges Without Typeclass Diamonds
 The bridge sections (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesComparisonBridge`, `ChiralFilterBridge`, `ConcreteSetTheoreticBridge`, and `ChiralAsymptoticLimitBridge`) link these results explicitly using isolated sections and explicit arguments:
