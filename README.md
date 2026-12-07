@@ -45,6 +45,15 @@ The bridge sections (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesCompa
   * Explicit bridge theorems connecting the layers (`ConcreteBridgeStep1`, `ConcreteBridgeStep2`, `RegimesComparisonBridge`, `ChiralFilterBridge`, `ConcreteSetTheoreticBridge`, and `ChiralAsymptoticLimitBridge`).
 * **Theoretical & foundational scope**: `Model` is treated as an opaque type rather than constructed internally inside $\mathrm{ZFC}$ or $\mathrm{MK}$, and bridge theorems connect established statements across regimes rather than deriving one regime from the other by a single direct identification.
 
+## Draft Notes
+Preliminary working notes and incomplete proof drafts (in Italian) used as conceptual scaffolding to formalize the Delta-Logic framework in Lean 4:
+Δ_Asymptotic_Logic_and_Measure_Theory.pdf
+Δ_Dynamical_Set_Theory.pdf
+Δ_Modal_Dynamical_Set_Theory.pdf
+Δ_Quantum_Logic_Set_Theory.pdf
+
+Note: These PDFs represent early-stage explorations, heuristic arguments, and schematic sketches—not peer-reviewed or finalized papers. Please read them with caution, as several definitions and proof outlines were later refined, corrected, or restructured during the formal verification process.
+
 ## Citation
 
 If you use this Lean 4 formalization or refer to the Δ-Dynamical Set Theory and Δ-Quantum Logic monographs in your research, please cite:
