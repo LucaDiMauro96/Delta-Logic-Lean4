@@ -1,6 +1,8 @@
 # $\Delta$-Dynamical Set Theory & $\Delta$-Quantum Logic (Lean 4)
 
-[![DOI](https://zenodo.org)](https://doi.org)
+<a href="https://doi.org">
+  <img src="https://zenodo.org" alt="DOI">
+</a>
 
 A **Lean 4** formalization of the core architecture of **$\Delta$-Dynamical Set Theory** ($\Delta$-ALM) and **$\Delta$-Quantum Logic** ($\Delta$-QL), studying how the **Continuum Hypothesis ($\mathrm{CH}$)** behaves across threshold trajectories, non-stabilizing dynamics, and non-commutative chiral quantum regimes.
 
