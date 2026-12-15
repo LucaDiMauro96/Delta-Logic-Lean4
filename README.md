@@ -5,7 +5,7 @@
 
 • Research developed by Luca Di Mauro (University of Catania, Italy) within the Open Math OS international research programme (SAIR Foundation).
 
-This repository contains the Lean 4 formalization and the publication series for the $\Delta$-Logic programme: a unified development connecting classical forcing and continuum-hypothesis fragility, dynamic modal logic, asymptotic and spectral analysis, and finite- and infinite-dimensional quantum-chiral structures. The formalization is checked against a pinned Mathlib under Lean 4 and has no unfinished proofs.
+This repository contains the Lean 4 formalization and publication series for the $\Delta$-Logic programme: a general meta-theoretic framework designed to classify and analyze independent set-theoretic statements—with the Continuum Hypothesis \($\mathrm{CH}$\) serving as its primary case study—by replacing static truth values with asymptotic, modal, spectral, and non-commutative dynamics along iterated forcing trajectories. It unifies classical forcing fragility, symbolic quantitative dynamic modal logic ($\Delta\mathrm{ML-D}$), ergodic and spectral analysis ($\Delta\mathrm{-ALM}$), and finite- and infinite-dimensional quantum-chiral structures (\($\Delta\mathrm{-QL}$). All modules compile cleanly against a pinned mathlib4 under Lean 4 with zero sorrys and only standard Lean axioms.
 
 ## Staged Publication Roadmap
 
