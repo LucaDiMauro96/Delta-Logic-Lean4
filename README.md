@@ -11,10 +11,15 @@ This repository contains the Lean 4 formalization and the publication series for
 
 The theoretical programme is structured as a four-part monograph/paper series. Paper I is currently published; Papers II, III, and IV are already completed in the Lean 4 codebase and are scheduled for sequential release.
 
-- **Paper I (Available):** `papers/CH/Paper1_DeltaLogic_CH.pdf` — *Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
-- **Paper II (Forthcoming):** *Dynamic Modal Logic of Iterated Forcing ($\Delta\mathrm{ML\text{-}D}$): Quantitative Asymptotic Modalities, Transitive $\mathrm{ZFC}$ Models, and Internal Lévy Collapse in Lean 4*.
-- **Paper III (Forthcoming):** *Analytic Layer of $\Delta$-Logic ($\Delta\text{-ALM}$): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*.
-- **Paper IV (Forthcoming):** *Finite- and Infinite-Dimensional $\Delta$-Quantum Logic: Chiral Hierarchy ($3 \times 3$ to $n \times n$), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*.
+## Staged Publication Roadmap
+
+The theoretical programme is structured as a four-part monograph/paper series. Paper I is currently published; Papers II, III, and IV are already completed in the Lean 4 codebase and are scheduled for sequential release.
+
+- **Paper I (Available):** [`papers/Continuum Hypothesis/Paper1_DeltaLogic_CH.pdf`](papers/Continuum%20Hypothesis/Paper1_DeltaLogic_CH.pdf.pdf) — *Formalizing* $`\Delta`$*-Dynamical Set Theory and* $`\Delta`$*-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
+- **Paper II (Forthcoming):** *Dynamic Modal Logic of Iterated Forcing* ($`\Delta\mathrm{ML-D}`$): *Quantitative Asymptotic Modalities, Transitive* $`\mathrm{ZFC}`$ *Models, and Internal Lévy Collapse in Lean 4*.
+- **Paper III (Forthcoming):** *Analytic Layer of* $`\Delta`$*-Logic* ($`\Delta\mathrm{-ALM}`$): *Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*.
+- **Paper IV (Forthcoming):** *Finite- and Infinite-Dimensional* $`\Delta`$*-Quantum Logic: Chiral Hierarchy* ($`3 \times 3`$ *to* $`n \times n`$), *Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*.
+
 
 ## Core Mathematical Architecture
 
