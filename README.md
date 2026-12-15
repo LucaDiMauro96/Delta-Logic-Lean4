@@ -1,9 +1,9 @@
-# $\Delta$-Dynamical Set Theory & $\Delta$-Quantum Logic (Lean 4)
+# Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4 
 
-[![DOI](https://zenodo.org)](https://doi.org)
-
-**DOI:** [10.5281/zenodo.24940823](https://doi.org/10.5281/zenodo.24940823)  
+**DOI:** [10.5281/zenodo.25245847](https://doi.org/10.5281/zenodo.25245847)  
 **Repository:** [https://github.com/LucaDiMauro96/Delta-Logic-Lean4](https://github.com/LucaDiMauro96/Delta-Logic-Lean4)
+
+• Research developed by Luca Di Mauro (University of Catania, Italy) within the Open Math OS international research programme (SAIR Foundation).
 
 This repository contains the Lean 4 formalization and the publication series for the $\Delta$-Logic programme: a unified development connecting classical forcing and continuum-hypothesis fragility, dynamic modal logic, asymptotic and spectral analysis, and finite- and infinite-dimensional quantum-chiral structures. The formalization is checked against a pinned Mathlib under Lean 4 and has no unfinished proofs.
 
