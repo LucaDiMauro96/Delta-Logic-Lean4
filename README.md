@@ -1,74 +1,89 @@
 # $\Delta$-Dynamical Set Theory & $\Delta$-Quantum Logic (Lean 4)
 
-[DOI: 10.5281/zenodo.24940823](https://zenodo.org/records/24940823)
+[![DOI](https://zenodo.org)](https://doi.org)
 
-A modular Lean 4 (mathlib4) formalization of Δ-Dynamical Set Theory, Dynamic Modal Logic (\(\Delta\mathrm{ML\text{-}D}\)), Analytic Δ-Logic (\(\Delta\mathrm{-ALM}\)), and Δ-Quantum Logic (\(\Delta\mathrm{-QL}\)), studying the asymptotic and non-commutative behaviour of undecidable set-theoretic statements—starting with the Continuum Hypothesis (\(\mathrm{CH}\))—across iterated forcing trajectories, ergodic measures on Baire space, and chiral quantum regimes.
+**DOI:** [10.5281/zenodo.24940823](https://doi.org/10.5281/zenodo.24940823)  
+**Repository:** [https://github.com/LucaDiMauro96/Delta-Logic-Lean4](https://github.com/LucaDiMauro96/Delta-Logic-Lean4)
 
-## Publications & Preprint Series
+This repository contains the Lean 4 formalization and the publication series for the $\Delta$-Logic programme: a unified development connecting classical forcing and continuum-hypothesis fragility, dynamic modal logic, asymptotic and spectral analysis, and finite- and infinite-dimensional quantum-chiral structures. The formalization is checked against a pinned Mathlib under Lean 4 and has no unfinished proofs.
 
-The theoretical framework and its Lean 4 verification artifacts are organized into a four-part series. Paper I is currently available in this repository; Papers II–IV are finalized and will be released sequentially:
-• Paper I (Available now): `papers/CH/Paper1_DeltaLogic_CH.pdf` — Formalizing Δ-Dynamical Set Theory and Δ-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis (December 2026).
-• Paper II (Forthcoming): Dynamic Modal Logic of Iterated Forcing (\(\Delta\mathrm{ML\text{-}D}\)): Quantitative Asymptotic Modalities, Transitive \(\mathrm{ZFC}\) Models, and Internal Lévy Collapse in Lean 4.
-• Paper III (Forthcoming): Analytic Layer of Δ-Logic (\(\Delta\mathrm{-ALM}\)): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4.
-• Paper IV (Forthcoming): Finite- and Infinite-Dimensional Δ-Quantum Logic: Chiral Hierarchy (3 × 3 to n × n), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4.
+## Staged Publication Roadmap
+
+The theoretical programme is structured as a four-part monograph/paper series. Paper I is currently published; Papers II, III, and IV are already completed in the Lean 4 codebase and are scheduled for sequential release.
+
+- **Paper I (Available):** `papers/CH/Paper1_DeltaLogic_CH.pdf` — *Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
+- **Paper II (Forthcoming):** *Dynamic Modal Logic of Iterated Forcing ($\Delta\mathrm{ML\text{-}D}$): Quantitative Asymptotic Modalities, Transitive $\mathrm{ZFC}$ Models, and Internal Lévy Collapse in Lean 4*.
+- **Paper III (Forthcoming):** *Analytic Layer of $\Delta$-Logic ($\Delta\text{-ALM}$): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*.
+- **Paper IV (Forthcoming):** *Finite- and Infinite-Dimensional $\Delta$-Quantum Logic: Chiral Hierarchy ($3 \times 3$ to $n \times n$), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*.
 
 ## Core Mathematical Architecture
 
-Rather than treating \(\mathrm{CH}\) as an isolated static axiom, Δ-Logic models evolution along coherent forcing trajectories \(M_0 \to M_1 \to M_2 \to \dots\) and contrasts two regimes through explicit, diamond-free bridge theorems:
+### Classical Threshold Fragility and the Non-Trivial Bernoulli Inhabitant
 
-### 1. Classical Threshold Fragility (\(\ell_{\mathrm{CH}} = 0\)) & Non-Trivial Bernoulli Model
+The classical layer formalizes trajectory monotonicity and threshold fragility for the continuum hypothesis along generic-extension trajectories. Its central threshold statement is the vanishing of the fragility parameter, $\ell_{\mathrm{CH}} = 0$, together with the measure-theoretic statement `ch_deltaFalse_ae`. Non-stabilizing parity oscillations are isolated by `DeltaLogic.ParityCounterexample`, showing that monotonicity alone does not force convergence. The non-degenerate cardinal-tower Bernoulli-shift realization is constructed in `DLNonTrivialModel.lean`; it supplies a concrete non-trivial model and proves the fragility theorem `tower_ch_fragile_ae`.
 
-• Threshold fragility (ch_deltaFalse_ae, CH_fragile_final): Along trajectories with monotone ordinal complexity C(T(n)) and threshold condition \(\varphi(M) \leftrightarrow C(M) < \alpha\), unbounded complexity growth up to κ (α < κ) drives \(\mathrm{CH}\) into permanent Δ-falsity almost everywhere.
-• Non-degenerate cardinal-tower inhabitant (DLNonTrivialModel.lean, tower_ch_fragile_ae): Constructs an explicit cardinal-tower multiverse equipped with a genuine non-Dirac Bernoulli product probability measure on \(\{0, 1\}^{\mathbb{N}} \hookrightarrow \mathbb{N}^{\mathbb{N}}\), proving shift invariance, strong mixing, ergodicity, and unconditional almost-sure Δ-falsity of \(\mathrm{CH}\) with zero unproved class axioms.
-• Non-stabilizing dynamics (DeltaLogic.ParityCounterexample): Exhibits an explicit multiverse on \(\mathbb{N}\) where the parity sentence oscillates infinitely often with exact Cesàro frequency 1/2 (parity_traj_freq).
+### Dynamic Modal and Forcing Layer ($\Delta\mathrm{ML\text{-}D}$)
 
-### 2. Non-Commutative Chirality, Energy Gap Δ E = 2ε > 0, and Ground-State Selection (= 1)
+The forcing layer internalizes iterated forcing as a dynamic modal logic with forcing programs, an asymptotic box modality $\Box_{\mathrm{as}}$, and internal names. The forcing-name calculus realizes internal $\mathbb{P}$-names $M[G]$ and internal Lévy collapse, including the carrier theorem `levy_collapse_mgCarrier` and the refutation `levy_collapse_refutes_ch_internal`. This connects the modal semantics directly to transitive $\mathrm{ZFC}$ models and to the fragility phenomena of the classical layer.
 
-• Vector irreversibility (VectorAIR → AOT): Lexicographic non-decrease rules out reverse type-B transitions (typeB_impossible_under_air), fixing forward causal orientation (Cohen before Lévy).
-• Chiral algebra & spectral gap: On 2 × 2 complex matrices (sigmaX, sigmaY, sigmaZ, chiCL), anti-commutation (\(U_C U_L = -U_L U_C\)), Hermiticity (\(\chi^\dagger = \chi\)), involution (χ² = I), and order-reversal antisymmetry yield a strictly positive energy gap Δ E = E₁ - E₀ = 2ε > 0 and unique ground-state expectation \(\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1\) (CH_true_in_chiral_ground_state).
-• Higher-dimensional & Hilbert-space extensions: Scales the active chiral projector to dimensions 3 × 3, 4 × 4, and arbitrary n × n (\(\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}\) in ImproveModel.lean), and extends the non-commutative layer to unitary Weyl forcing systems (\(W = U_C U_L\), \(\hat{\chi} = (2i)^{-1}(W - W^\dagger)\)), Koopman operators on L², and Lindblad open-system decoherence (DLHilbertian.lean, DLQuantumComplete.lean).
+### Analytic and Entropic Layer ($\Delta\text{-ALM}$)
 
-## Repository Structure (DeltaLog Lake Package)
+The analytic layer develops Lebesgue decomposition, spectrum–atom equivalence, binary Shannon entropy, non-reconstructibility, and the exact analysis of two-state Markov chains. These results provide the measure-theoretic and information-theoretic bridge between the forcing dynamics and the operator-theoretic quantum layer.
 
-The Lean 4 formalization compiles cleanly with 0 errors, 0 warnings, and 0 sorrys using only standard Lean axioms (propext, Classical.choice, Quot.sound):
+### Non-Commutative Chirality and Quantum Layer ($\Delta\text{-QL}$)
 
-Module	Role & Main Formalized Results
-DeltaLog/DeltaLogicBase.lean
-	Core multiverse hierarchy (MetaMultiverse → ErgodicCHMultiverseV2), Birkhoff trichotomy, ch_fragile_ae, parity counterexample, 2 × 2 chiral matrices, and explicit regime bridges.
-DeltaLog/ImproveModel.lean
-	Internal ZFSet model layer (TransZFModel), canonical Hartogs complexity, and finite-dimensional chiral hierarchy (3 × 3, 4 × 4, and general n × n).
-DeltaLog/DLNonTrivialModel.lean
-	Concrete non-degenerate Bernoulli-shift and cardinal-tower instance (CardinalTowerModel), proving mixing, ergodicity, and unconditional tower_ch_fragile_ae.
-DeltaLog/DLModalDynamic.lean
-	Hilbert-style dynamic modal calculus \(\Delta\mathrm{ML\text{-}D}\), quantitative modalities, consistency, and canonical completeness reduction.
-DeltaLog/DLForcingNames.lean
-	Forcing posets, generic filters, recursive \(\mathbb{P}\)-name evaluation \(M[G]\), Cohen real extensions, and internal Lévy collapse (levy_collapse_refutes_ch_internal).
-DeltaLog/DLSpectralALM.lean
-	Analytic layer (\(\Delta\mathrm{-ALM}\)): Lebesgue spectral decomposition, spectrum–atom equivalence, binary Shannon entropy, non-reconstructibility, and two-state Markov chains.
-DeltaLog/DLHilbertian.lean
-	Infinite-dimensional unitary Weyl forcing systems (WeylForcingSystem), continuous spectral projectors, Koopman lifting on L², and Lindblad generator.
-DeltaLog/DLQuantumComplete.lean
-	Finite-dimensional Weyl determinant obstruction (no_finite_dim_weyl_realization), concrete clock-and-shift realization, full 2 × 2 Lindblad ODE/semigroup, and strict unitary functor.
+The quantum layer begins with vector irreversibility, expressed by the implication $\mathrm{VectorAIR} \to \mathrm{AOT}$, and proceeds to the Pauli/chiral algebra with energy gap $\Delta E = 2\varepsilon > 0$ and ground-state trace $\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1$. The finite-dimensional hierarchy is constructed explicitly on $M_3(\mathbb{C})$, $M_4(\mathbb{C})$, and arbitrary matrix sizes; for every $n$ the chiral operator satisfies
+$$
+\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n},
+$$
+with the complementary sector decoupled from the active two-dimensional block.
 
-## Building Locally
+On arbitrary complex Hilbert spaces, the theory of unitary Weyl forcing systems studies bounded unitary operators satisfying $U_C U_L = e^{i\theta} U_L U_C$ with $\sin\theta \neq 0$. The Weyl product and normalized chirality are
+$$
+W = U_C U_L, \qquad \hat{\chi} = \frac{1}{2i}(W - W^\dagger).
+$$
+The finite-dimensional obstruction theorem `no_finite_dim_weyl_realization` proves, via determinants, that invertible finite-dimensional Weyl pairs require $(e^{i\theta})^d = 1$; the concrete clock-and-shift realization supplies an inhabitant of `WeylForcingSystem` for $\theta = 2\pi/d$. Finally, the open-system layer proves the full $2 \times 2$ Lindblad matrix master equation `lindblad_master_ode`, together with its dephasing semigroup, trace preservation, positivity preservation, and exponential decay of off-diagonal coherences.
 
-git clone https://github.com
-cd Delta-Logic-Lean4
-lake exe cache get   # optional: fetch prebuilt Mathlib oleans
+## Lean 4 Formalization: Eight-Module Lake Package
+
+The `DeltaLog/` directory contains eight compiling Lean 4 modules. All eight compile with **0 errors, 0 warnings, and 0 sorrys**; every exported theorem depends only on the three standard axioms of Lean's dependent type theory with quotients and classical choice: `propext`, `Classical.choice`, and `Quot.sound`.
+
+| Module | Scope and representative declarations |
+|---|---|
+| `DeltaLog/DeltaLogicBase.lean` | Set-model semantics, trajectories, CH fragility (`ch_deltaFalse_ae`), parity counterexample (`DeltaLogic.ParityCounterexample`), and vector irreversibility (`Step1_VectorAIR_To_AOT`). |
+| `DeltaLog/ImproveModel.lean` | Finite-dimensional chiral hierarchy ($3 \times 3$, $4 \times 4$, and $n \times n$): Gell-Mann and Pauli generators, chiral operators, projectors, Hamiltonians, ground states, alignment lemmas, and the finite-state interface. All relevant declarations are publicly exported. |
+| `DeltaLog/DLNonTrivialModel.lean` | Non-degenerate cardinal-tower Bernoulli-shift realization and the fragility theorem `tower_ch_fragile_ae`. |
+| `DeltaLog/DLModalDynamic.lean` | Dynamic modal logic $\Delta\mathrm{ML\text{-}D}$: forcing programs, asymptotic box modality, quantitative modalities, and transitive $\mathrm{ZFC}$ models. |
+| `DeltaLog/DLForcingNames.lean` | Internal forcing names, internal $\mathbb{P}$-names $M[G]$, `levy_collapse_mgCarrier`, and `levy_collapse_refutes_ch_internal`. |
+| `DeltaLog/DLSpectralALM.lean` | Analytic layer: Lebesgue decomposition, spectrum–atom equivalence, Shannon entropy, non-reconstructibility, and two-state Markov chains. |
+| `DeltaLog/DLHilbertian.lean` | Infinite-dimensional Weyl forcing systems, `weyl_chi_selfAdjoint`, bounded spectral projectors, Baire-space Koopman lifting, dephasing, Lindblad generator, and HoTT transport. |
+| `DeltaLog/DLQuantumComplete.lean` | Finite-dimensional Weyl obstruction, concrete clock-and-shift `WeylForcingSystem`, full $2 \times 2$ Lindblad evolution/master equation, and the strict unitary category `UnitaryHilbertCat` with its functor to type equivalences. |
+
+### Local Build Instructions
+
+The project uses Lean 4 with a pinned Mathlib manifest.
+
+```bash
+# Build the complete DeltaLog Lake package
 lake build
 
-## Preliminary Draft Notes (drafts/ / Bozze/)
+# Type-check an individual module
+lake env lean DeltaLog/DLQuantumComplete.lean
+```
 
-Early-stage working notes in Italian used as conceptual scaffolding during the initial exploration of the framework (Δ_Asymptotic_Logic_and_Measure_Theory.pdf, Δ_Dynamical_Set_Theory.pdf, Δ_Modal_Dynamical_Set_Theory.pdf, Δ_Quantum_Logic_Set_Theory.pdf). They are preserved for historical transparency only; several definitions and proofs were substantially refined or restructured during the Lean 4 formalization.
+## Preliminary Notes and Citation
 
-## Citation
+The Italian PDFs in `Bozze/` are early conceptual drafts of the programme. They are retained for provenance and historical context, but they are superseded by the Lean 4 formalization and the publication series.
 
-If you use this Lean 4 formalization or refer to the Δ-Logic series in your research, please cite:
+### BibTeX
 
-@misc{dimauro2026deltalogic,
-  author       = {Di Mauro, Luca},
-  title        = {{\(\Delta\)-Dynamical Set Theory \& \(\Delta\)-Quantum Logic: Formalization in Lean 4}},
+```bibtex
+@misc{DiMauro2026DeltaLogicLean4,
+  author       = {Luca Di Mauro},
+  title        = {Delta-Dynamical Set Theory and Delta-Quantum Logic (Lean 4)},
   year         = {2026},
-  howpublished = {\url{https://github.com}},
-  note         = {DOI: 10.5281/zenodo.24940823. Modular Lean 4 formalization of \(\Delta\)-Dynamical Set Theory, \(\Delta\)-Modal Logic, \(\Delta\)-ALM, and \(\Delta\)-Quantum Logic}
+  howpublished = {GitHub repository},
+  url          = {https://github.com/LucaDiMauro96/Delta-Logic-Lean4},
+  doi          = {10.5281/zenodo.24940823}
 }
+```
