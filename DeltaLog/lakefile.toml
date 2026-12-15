@@ -1,0 +1,25 @@
+name = "Delta-Log"
+version = "0.1.0"
+defaultTargets = ["delta-log"]
+
+[[lean_lib]]
+name = "DeltaLog"
+roots = [
+  "DeltaLog.DeltaLogicBase",
+  "DeltaLog.ImproveModel",
+  "DeltaLog.DLHilbertian",
+  "DeltaLog.DLModalDynamic",
+  "DeltaLog.DLSpectralALM",
+  "DeltaLog.DLForcingNames",
+  "DeltaLog.DLNonTrivialModel",
+  "DeltaLog.DLQuantumComplete"
+]
+
+
+[[lean_exe]]
+name = "delta-log"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
