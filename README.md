@@ -88,6 +88,6 @@ The Italian PDFs in `Bozze/` are early conceptual drafts of the programme. They 
   year         = {2026},
   howpublished = {GitHub repository},
   url          = {https://github.com/LucaDiMauro96/Delta-Logic-Lean4},
-  doi          = {10.5281/zenodo.24940823}
+  doi          = {10.5281/zenodo.25245847}
 }
 ```
