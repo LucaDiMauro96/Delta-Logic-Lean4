@@ -30,19 +30,23 @@ The forcing layer internalizes iterated forcing as a dynamic modal logic with fo
 
 The analytic layer develops Lebesgue decomposition, spectrum–atom equivalence, binary Shannon entropy, non-reconstructibility, and the exact analysis of two-state Markov chains. These results provide the measure-theoretic and information-theoretic bridge between the forcing dynamics and the operator-theoretic quantum layer.
 
-### Non-Commutative Chirality and Quantum Layer ($\Delta\text{-QL}$)
+### Non-Commutative Chirality and Quantum Layer ($`\Delta\text{-QL}`$)
 
-The quantum layer begins with vector irreversibility, expressed by the implication $\mathrm{VectorAIR} \to \mathrm{AOT}$, and proceeds to the Pauli/chiral algebra with energy gap $\Delta E = 2\varepsilon > 0$ and ground-state trace $\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1$. The finite-dimensional hierarchy is constructed explicitly on $M_3(\mathbb{C})$, $M_4(\mathbb{C})$, and arbitrary matrix sizes; for every $n$ the chiral operator satisfies
+The quantum layer begins with vector irreversibility, expressed by the implication $`\mathrm{VectorAIR} \to \mathrm{AOT}`$, and proceeds to the Pauli/chiral algebra with energy gap $`\Delta E = 2\varepsilon > 0`$ and ground-state trace $`\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1`$. The finite-dimensional hierarchy is constructed explicitly on $`M_3(\mathbb{C})`$, $`M_4(\mathbb{C})`$, and arbitrary matrix sizes; for every $`n`$ the chiral operator satisfies
+
 $$
 \chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n},
 $$
+
 with the complementary sector decoupled from the active two-dimensional block.
 
-On arbitrary complex Hilbert spaces, the theory of unitary Weyl forcing systems studies bounded unitary operators satisfying $U_C U_L = e^{i\theta} U_L U_C$ with $\sin\theta \neq 0$. The Weyl product and normalized chirality are
+On arbitrary complex Hilbert spaces, the theory of unitary Weyl forcing systems studies bounded unitary operators satisfying $`U_C U_L = e^{i\theta} U_L U_C`$ with $`\sin\theta \neq 0`$. The Weyl product and normalized chirality are
+
 $$
 W = U_C U_L, \qquad \hat{\chi} = \frac{1}{2i}(W - W^\dagger).
 $$
-The finite-dimensional obstruction theorem `no_finite_dim_weyl_realization` proves, via determinants, that invertible finite-dimensional Weyl pairs require $(e^{i\theta})^d = 1$; the concrete clock-and-shift realization supplies an inhabitant of `WeylForcingSystem` for $\theta = 2\pi/d$. Finally, the open-system layer proves the full $2 \times 2$ Lindblad matrix master equation `lindblad_master_ode`, together with its dephasing semigroup, trace preservation, positivity preservation, and exponential decay of off-diagonal coherences.
+
+The finite-dimensional obstruction theorem `no_finite_dim_weyl_realization` proves, via determinants, that invertible finite-dimensional Weyl pairs require $`(e^{i\theta})^d = 1`$; the concrete clock-and-shift realization supplies an inhabitant of `WeylForcingSystem` for $`\theta = 2\pi/d`$. Finally, the open-system layer proves the full $`2 \times 2`$ Lindblad matrix master equation `lindblad_master_ode`, together with its dephasing semigroup, trace preservation, positivity preservation, and exponential decay of off-diagonal coherences.
 
 ## Lean 4 Formalization: Eight-Module Lake Package
 
