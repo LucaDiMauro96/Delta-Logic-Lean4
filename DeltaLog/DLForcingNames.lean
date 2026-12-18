@@ -113,7 +113,7 @@ public structure ForcingPoset (M : TransZFModel.{u}) : Type (u + 1) where
   /-- Transitivity on `P`. -/
   le_trans : ∀ {p q r : ZFSet.{u}}, p ∈ P → q ∈ P → r ∈ P → le p q → le q r → le p r
   /-- `one` is the top condition. -/
-  one_le : ∀ {p : ZFSet.{u}}, p ∈ P → le one p
+  one_le : ∀ {p : ZFSet.{u}}, p ∈ P → le p one
 
 namespace ForcingPoset
 
