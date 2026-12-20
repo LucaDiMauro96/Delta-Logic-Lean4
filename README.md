@@ -108,7 +108,7 @@ The Italian PDFs in `Drafts_Italian/` are early conceptual drafts of the program
   year         = {2026},
   howpublished = {GitHub repository},
   url          = {https://github.com/LucaDiMauro96/Delta-Logic-Lean4},
-  doi          = {10.5281/zenodo.25245847}
+  doi          = {10.5281/zenodo.25451568}
 }
 ```
 
