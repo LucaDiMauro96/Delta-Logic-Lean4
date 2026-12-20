@@ -8,7 +8,11 @@ This repository contains the Lean 4 formalization and the publication series for
 
 ## Staged Publication Roadmap
 
-The theoretical programme is structured as a four-part paper series, together with a standalone Propositional Dynamic Logic paper and the three-volume monograph. The papers and monograph are available in the repository; the Lean 4 sources are compiled in `DeltaLog/` and `Standalone/`.
+The theoretical programme is structured as a four-part paper series, two standalone papers on classical modal completeness, and a three-volume Italian monograph. All available papers are in `papers/`, while the Lean 4 verification artifacts are organized into two distinct foundational layers:
+
+* **`DeltaLog/` (Meta-theoretic $\Delta$-Logic in $\mathrm{MK}$ + dynamical/chiral axioms):** Formalizes the $\Delta$-Logic meta-theory over Morse–Kelley class theory ($\mathrm{MK}$) enriched with the three dynamical multiverse axioms ($\mathrm{ARA}$, $\mathrm{AIR}$, $\mathrm{ADF}$), Birkhoff ergodic attractors, spectral/entropic analysis, and the non-commutative Weyl/chiral selection of the Continuum Hypothesis ($\mathrm{CH}$).
+* **`Standalone/` (Pure ZFC / classical modal & forcing-logic theorems):** Self-contained, Mathlib-only modules proving standard results without $\Delta$-Logic axioms—specifically finite-closure canonical completeness for Propositional Dynamic Logic (`Standalone/PDLFiniteCompleteness.lean`) and $\mathrm{S4.2}$ finite-model completeness via rooted filtration together with button–switch–ratchet combinatorics for Hamkins–Löwe forcing modal logic (`Standalone/HamkinsLoweModal.lean`).
+
 
 * **Paper I (Available):** [`papers/Continuum Hypothesis/Paper1_DeltaLogic_CH.pdf`](papers/Continuum%20Hypothesis/Paper1_DeltaLogic_CH.pdf) — *Formalizing Δ-Dynamical Set Theory and Δ-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
 * **Paper II (Forthcoming — after 2nd revision):** `papers/Delta-MLD/Paper2_DeltaMLD.pdf` *(planned)* — *Dynamic Modal Logic of Iterated Forcing (ΔML-D): Segerberg Calculus, Quantitative Modalities, and Transitive ZFC Models in Lean 4*.
