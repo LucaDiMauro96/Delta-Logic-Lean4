@@ -1,0 +1,39 @@
+cff-version: 2.0.0
+message: "If you use this software, the Lean 4 formalization, or the associated papers, please cite this repository as follows."
+title: "Delta Logic: Formalizing Delta-Dynamical Set Theory, Modal Dynamic Logic of Forcing, and Delta-Quantum Logic in Lean 4"
+abstract: >-
+  The repository contains the Lean 4 and Mathlib4 formalization of Delta Logic:
+  Delta-dynamical set theory, the modal dynamic logic of forcing with quantitative
+  and spectral layers, and Delta-quantum logic.  It includes the DeltaLog/ package,
+  the standalone Propositional Dynamic Logic finite-closure completeness development
+  Standalone/PDLFiniteCompleteness.lean with its accompanying paper
+  Paper_PDL_FiniteCompleteness.pdf, the three-volume monograph Monografia_DeltaLogica/,
+  the paper series in Papers_CH_TeX/ and Papers CH (pdf)/, and the Tau Ceti roadmap
+  in Roadmaps/.  The formalization is developed by Luca Di Mauro at the University of
+  Catania, Catania, Italy, within the Open Math OS international research programme
+  (SAIR Foundation).
+type: software
+authors:
+  - family-names: "Di Mauro"
+    given-names: "Luca"
+    affiliation: "University of Catania, Catania, Italy"
+repository-code: "https://github.com/LucaDiMauro96/Delta-Logic-Lean4"
+url: "https://github.com/LucaDiMauro96/Delta-Logic-Lean4"
+license: Apache-2.0
+date-released: "2026-12-20"
+version: "0.1.0"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25245847
+    description: "Zenodo archive DOI"
+keywords:
+  - "Delta Logic"
+  - "Delta-dynamical set theory"
+  - "Modal logic of forcing"
+  - "Delta-quantum logic"
+  - "Propositional Dynamic Logic"
+  - "Fischer-Ladner closure"
+  - "Segerberg calculus"
+  - "Canonical completeness"
+  - "Lean 4"
+  - "Mathlib4"
