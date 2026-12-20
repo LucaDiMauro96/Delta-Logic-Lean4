@@ -4,12 +4,14 @@ title: "Delta Logic: Formalizing Delta-Dynamical Set Theory, Modal Dynamic Logic
 abstract: >-
   The repository contains the Lean 4 and Mathlib4 formalization of Delta Logic:
   Delta-dynamical set theory, the modal dynamic logic of forcing with quantitative
-  and spectral layers, and Delta-quantum logic.  It includes the DeltaLog/ package,
+  and spectral layers, and Delta-quantum logic. It includes the DeltaLog/ package,
   the standalone Propositional Dynamic Logic finite-closure completeness development
-  Standalone/PDLFiniteCompleteness.lean with its accompanying paper
-  Paper_PDL_FiniteCompleteness.pdf, the three-volume monograph Monografia_DeltaLogica/,
-  the paper series in Papers_CH_TeX/ and Papers CH (pdf)/, and the Tau Ceti roadmap
-  in Roadmaps/.  The formalization is developed by Luca Di Mauro at the University of
+  Standalone/PDLFiniteCompleteness.lean with Paper_PDL_FiniteCompleteness.pdf,
+  the standalone Hamkins-Lowe S4.2 modal logic of forcing and button-switch
+  combinatorics development Standalone/HamkinsLoweModal.lean with
+  Paper_HamkinsLowe_S42.pdf, the three-volume monograph Monografia_DeltaLogica/,
+  the paper series in papers/, and the Tau Ceti roadmaps in Roadmaps/.
+  The formalization is developed by Luca Di Mauro at the University of
   Catania, Catania, Italy, within the Open Math OS international research programme
   (SAIR Foundation).
 type: software
@@ -30,6 +32,10 @@ keywords:
   - "Delta Logic"
   - "Delta-dynamical set theory"
   - "Modal logic of forcing"
+  - "S4.2"
+  - "Hamkins-Lowe theorem"
+  - "Buttons and switches"
+  - "Rooted filtration"
   - "Delta-quantum logic"
   - "Propositional Dynamic Logic"
   - "Fischer-Ladner closure"
