@@ -1,25 +1,23 @@
-# Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4 
+# $\Delta$-Dynamical Set Theory & $\Delta$-Quantum Logic (Lean 4)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25245847.svg)](https://doi.org/10.5281/zenodo.25245847)
 
 **DOI:** [10.5281/zenodo.25245847](https://doi.org/10.5281/zenodo.25245847)  
 **Repository:** [https://github.com/LucaDiMauro96/Delta-Logic-Lean4](https://github.com/LucaDiMauro96/Delta-Logic-Lean4)
 
-• Research developed by Luca Di Mauro (University of Catania, Italy) within the Open Math OS international research programme (SAIR Foundation).
-
-This repository contains the Lean 4 formalization and publication series for the $\Delta$-Logic programme: a general meta-theoretic framework designed to classify and analyze independent set-theoretic statements—with the Continuum Hypothesis \($\mathrm{CH}$\) serving as its primary case study—by replacing static truth values with asymptotic, modal, spectral, and non-commutative dynamics along iterated forcing trajectories. It unifies classical forcing fragility, symbolic quantitative dynamic modal logic ($\Delta\mathrm{ML-D}$), ergodic and spectral analysis ($\Delta\mathrm{-ALM}$), and finite- and infinite-dimensional quantum-chiral structures ($\Delta\mathrm{-QL}$). All modules compile cleanly against a pinned mathlib4 under Lean 4 with zero sorrys and only standard Lean axioms.
+This repository contains the Lean 4 formalization and the publication series for the $\Delta$-Logic programme: a unified development connecting classical forcing and continuum-hypothesis fragility, dynamic modal logic, asymptotic and spectral analysis, and finite- and infinite-dimensional quantum-chiral structures. The formalization is checked against a pinned Mathlib under Lean 4 and has no unfinished proofs.
 
 ## Staged Publication Roadmap
 
-The theoretical programme is structured as a four-part monograph/paper series. Paper I is currently published; Papers II, III, and IV are already completed in the Lean 4 codebase and are scheduled for sequential release.
+The theoretical programme is structured as a four-part paper series, together with a standalone Propositional Dynamic Logic paper and the three-volume monograph. The papers and monograph are available in the repository; the Lean 4 sources are compiled in `DeltaLog/` and `Standalone/`.
 
-## Staged Publication Roadmap
-
-The theoretical programme is structured as a four-part monograph/paper series. Paper I is currently published; Papers II, III, and IV are already completed in the Lean 4 codebase and are scheduled for sequential release.
-
-- **Paper I (Available):** [`papers/Continuum Hypothesis/Paper1_DeltaLogic_CH.pdf`](papers/Continuum%20Hypothesis/Paper1_DeltaLogic_CH.pdf) — *Formalizing* $`\Delta`$*-Dynamical Set Theory and* $`\Delta`$*-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
-- **Paper II (Forthcoming):** *Dynamic Modal Logic of Iterated Forcing* ($`\Delta\mathrm{ML-D}`$): *Quantitative Asymptotic Modalities, Transitive* $`\mathrm{ZFC}`$ *Models, and Internal Lévy Collapse in Lean 4*.
-- **Paper III (Forthcoming):** *Analytic Layer of* $`\Delta`$*-Logic* ($`\Delta\mathrm{-ALM}`$): *Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*.
-- **Paper IV (Forthcoming):** *Finite- and Infinite-Dimensional* $`\Delta`$*-Quantum Logic: Chiral Hierarchy* ($`3 \times 3`$ *to* $`n \times n`$), *Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*.
-
+- **Paper I (Available):** `Papers CH (pdf)/Delta_Logic_CH_Lean4_revised.pdf` — *Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026); LaTeX source in `Papers_CH_TeX/Delta_Logic_CH_Lean4_revised.tex`.
+- **Paper II (Forthcoming):** `Papers CH (pdf)/Paper2_DeltaMLD.pdf` — *Dynamic Modal Logic of Iterated Forcing ($\Delta\mathrm{ML\text{-}D}$): Quantitative Asymptotic Modalities, Transitive $\mathrm{ZFC}$ Models, and Internal Lévy Collapse in Lean 4*; LaTeX source in `Papers_CH_TeX/Paper2_DeltaMLD.tex`.
+- **Paper III (Forthcoming):** `Papers CH (pdf)/Paper3_DeltaALM.pdf` — *Analytic Layer of $\Delta$-Logic ($\Delta\text{-ALM}$): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*; LaTeX source in `Papers_CH_TeX/Paper3_DeltaALM.tex`.
+- **Paper IV (Forthcoming):** `Papers CH (pdf)/Paper4_DeltaQL.pdf` — *Finite- and Infinite-Dimensional $\Delta$-Quantum Logic: Chiral Hierarchy ($3 \times 3$ to $n \times n$), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*; LaTeX source in `Papers_CH_TeX/Paper4_DeltaQL.tex`.
+- **Standalone PDL Paper (Available):** `Papers CH (pdf)/Paper_PDL_FiniteCompleteness.pdf` — *Constructive Finite-Closure Canonical Completeness for Propositional Dynamic Logic with a Global Invariance Modality in Lean 4* (20 December 2026); LaTeX source in `Papers_CH_TeX/Paper_PDL_FiniteCompleteness.tex`. The corresponding standalone Lean 4 artifact is `Standalone/PDLFiniteCompleteness.lean`.
+- **Monograph:** `Monografia_DeltaLogica/` — three-volume Italian monograph (Volumes I--III) with LaTeX sources, appendices, and compiled volumes.
+- **Tau Ceti Roadmap:** `Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md` — roadmap connecting finite-closure PDL completeness to the modal logic of forcing and quantitative measure invariance.
 
 ## Core Mathematical Architecture
 
@@ -35,27 +33,23 @@ The forcing layer internalizes iterated forcing as a dynamic modal logic with fo
 
 The analytic layer develops Lebesgue decomposition, spectrum–atom equivalence, binary Shannon entropy, non-reconstructibility, and the exact analysis of two-state Markov chains. These results provide the measure-theoretic and information-theoretic bridge between the forcing dynamics and the operator-theoretic quantum layer.
 
-### Non-Commutative Chirality and Quantum Layer ($`\Delta\text{-QL}`$)
+### Non-Commutative Chirality and Quantum Layer ($\Delta\text{-QL}$)
 
-The quantum layer begins with vector irreversibility, expressed by the implication $`\mathrm{VectorAIR} \to \mathrm{AOT}`$, and proceeds to the Pauli/chiral algebra with energy gap $`\Delta E = 2\varepsilon > 0`$ and ground-state trace $`\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1`$. The finite-dimensional hierarchy is constructed explicitly on $`M_3(\mathbb{C})`$, $`M_4(\mathbb{C})`$, and arbitrary matrix sizes; for every $`n`$ the chiral operator satisfies
-
+The quantum layer begins with vector irreversibility, expressed by the implication $\mathrm{VectorAIR} \to \mathrm{AOT}$, and proceeds to the Pauli/chiral algebra with energy gap $\Delta E = 2\varepsilon > 0$ and ground-state trace $\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1$. The finite-dimensional hierarchy is constructed explicitly on $M_3(\mathbb{C})$, $M_4(\mathbb{C})$, and arbitrary matrix sizes; for every $n$ the chiral operator satisfies
 $$
 \chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n},
 $$
-
 with the complementary sector decoupled from the active two-dimensional block.
 
-On arbitrary complex Hilbert spaces, the theory of unitary Weyl forcing systems studies bounded unitary operators satisfying $`U_C U_L = e^{i\theta} U_L U_C`$ with $`\sin\theta \neq 0`$. The Weyl product and normalized chirality are
-
+On arbitrary complex Hilbert spaces, the theory of unitary Weyl forcing systems studies bounded unitary operators satisfying $U_C U_L = e^{i\theta} U_L U_C$ with $\sin\theta \neq 0$. The Weyl product and normalized chirality are
 $$
 W = U_C U_L, \qquad \hat{\chi} = \frac{1}{2i}(W - W^\dagger).
 $$
+The finite-dimensional obstruction theorem `no_finite_dim_weyl_realization` proves, via determinants, that invertible finite-dimensional Weyl pairs require $(e^{i\theta})^d = 1$; the concrete clock-and-shift realization supplies an inhabitant of `WeylForcingSystem` for $\theta = 2\pi/d$. Finally, the open-system layer proves the full $2 \times 2$ Lindblad matrix master equation `lindblad_master_ode`, together with its dephasing semigroup, trace preservation, positivity preservation, and exponential decay of off-diagonal coherences.
 
-The finite-dimensional obstruction theorem `no_finite_dim_weyl_realization` proves, via determinants, that invertible finite-dimensional Weyl pairs require $`(e^{i\theta})^d = 1`$; the concrete clock-and-shift realization supplies an inhabitant of `WeylForcingSystem` for $`\theta = 2\pi/d`$. Finally, the open-system layer proves the full $`2 \times 2`$ Lindblad matrix master equation `lindblad_master_ode`, together with its dephasing semigroup, trace preservation, positivity preservation, and exponential decay of off-diagonal coherences.
+## Lean 4 Formalization: DeltaLog Package and Standalone PDL Module
 
-## Lean 4 Formalization: Eight-Module Lake Package
-
-The `DeltaLog/` directory contains eight compiling Lean 4 modules. All eight compile with **0 errors, 0 warnings, and 0 sorrys**; every exported theorem depends only on the three standard axioms of Lean's dependent type theory with quotients and classical choice: `propext`, `Classical.choice`, and `Quot.sound`.
+The `DeltaLog/` directory contains eight compiling Lean 4 modules, and `Standalone/PDLFiniteCompleteness.lean` provides an independent standalone module with only standard Mathlib imports. All modules compile with **0 errors, 0 warnings, and 0 sorrys**; every exported theorem depends only on the three standard axioms of Lean's dependent type theory with quotients and classical choice: `propext`, `Classical.choice`, and `Quot.sound`.
 
 | Module | Scope and representative declarations |
 |---|---|
@@ -67,6 +61,7 @@ The `DeltaLog/` directory contains eight compiling Lean 4 modules. All eight com
 | `DeltaLog/DLSpectralALM.lean` | Analytic layer: Lebesgue decomposition, spectrum–atom equivalence, Shannon entropy, non-reconstructibility, and two-state Markov chains. |
 | `DeltaLog/DLHilbertian.lean` | Infinite-dimensional Weyl forcing systems, `weyl_chi_selfAdjoint`, bounded spectral projectors, Baire-space Koopman lifting, dephasing, Lindblad generator, and HoTT transport. |
 | `DeltaLog/DLQuantumComplete.lean` | Finite-dimensional Weyl obstruction, concrete clock-and-shift `WeylForcingSystem`, full $2 \times 2$ Lindblad evolution/master equation, and the strict unitary category `UnitaryHilbertCat` with its functor to type equivalences. |
+| `Standalone/PDLFiniteCompleteness.lean` | Pure Mathlib4 propositional dynamic logic with Kleene star and a global invariance modality: syntax, relational Kripke semantics, Segerberg soundness, finite Fischer–Ladner closure, finite-support Lindenbaum extension, canonical truth lemma, and finite canonical completeness (`flClosure_complete`). |
 
 ### Local Build Instructions
 
@@ -82,17 +77,25 @@ lake env lean DeltaLog/DLQuantumComplete.lean
 
 ## Preliminary Notes and Citation
 
-The Italian PDFs in `Bozze/` are early conceptual drafts of the programme. They are retained for provenance and historical context, but they are superseded by the Lean 4 formalization and the publication series.
+The Italian PDFs in `Drafts_Italian/` are early conceptual drafts of the programme. They are retained for provenance and historical context, but they are superseded by the Lean 4 formalization and the publication series.
 
 ### BibTeX
 
 ```bibtex
 @misc{DiMauro2026DeltaLogicLean4,
   author       = {Luca Di Mauro},
-  title        = {Delta-Dynamical Set Theory and Delta-Quantum Logic (Lean 4)},
+  title        = {Delta Logic: Formalizing Delta-Dynamical Set Theory, Modal Dynamic Logic of Forcing, and Delta-Quantum Logic in Lean 4},
   year         = {2026},
   howpublished = {GitHub repository},
   url          = {https://github.com/LucaDiMauro96/Delta-Logic-Lean4},
   doi          = {10.5281/zenodo.25245847}
 }
 ```
+
+## License & Citation
+
+- **Lean 4 source code** (`DeltaLog/`, `Standalone/`): **Apache-2.0** — see [`LICENSE`](LICENSE).
+- **Papers, monographs, and roadmaps** (`.pdf`, `.tex`, `Roadmaps/`): **CC BY 4.0** — see [`LICENSE-DOCS`](LICENSE-DOCS).
+- **Official citation:** use [`CITATION.cff`](CITATION.cff) or cite the Zenodo archive at DOI [10.5281/zenodo.25245847](https://doi.org/10.5281/zenodo.25245847).
+
+The repository contains the $\Delta$-Logic series (Papers I--IV, the three-volume `Monografia_DeltaLogica/`, and the eight `DeltaLog/` Lean 4 modules) together with the standalone Propositional Dynamic Logic paper (`Papers CH (pdf)/Paper_PDL_FiniteCompleteness.pdf`) and its verified Lean 4 module (`Standalone/PDLFiniteCompleteness.lean`).
