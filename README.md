@@ -82,6 +82,7 @@ The `DeltaLog/` directory contains eight compiling Lean 4 modules, and `Standalo
 | `DeltaLog/DLHilbertian.lean` | Infinite-dimensional Weyl forcing systems, `weyl_chi_selfAdjoint`, bounded spectral projectors, Baire-space Koopman lifting, dephasing, Lindblad generator, and HoTT transport. |
 | `DeltaLog/DLQuantumComplete.lean` | Finite-dimensional Weyl obstruction, concrete clock-and-shift `WeylForcingSystem`, full $2 \times 2$ Lindblad evolution/master equation, and the strict unitary category `UnitaryHilbertCat` with its functor to type equivalences. |
 | `Standalone/PDLFiniteCompleteness.lean` | Pure Mathlib4 propositional dynamic logic with Kleene star and a global invariance modality: syntax, relational Kripke semantics, Segerberg soundness, finite Fischer–Ladner closure, finite-support Lindenbaum extension, canonical truth lemma, and finite canonical completeness (`flClosure_complete`). |
+| `Standalone/HamkinsLoweModal.lean` | Pure Mathlib4 S4.2 forcing modal logic (`namespace HamkinsLoweModal`, 1,252 lines): Kripke semantics, S4.2 Hilbert calculus and soundness (`s42_soundness`), global canonical model, rooted finite truth-code filtration (`RootedFiltration.finite_countermodel`), finite-model completeness (`s42_finite_completeness`), button permanence (`button_permanence_box`), switch-versus-button separation (`switch_not_button`), and the two-world CH switch frame (`CHSwitchFrame_isS42`, `switch_realization_two_world`). |
 
 ### Local Build Instructions
 
