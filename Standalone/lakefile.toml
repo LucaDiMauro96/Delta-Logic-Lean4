@@ -1,0 +1,24 @@
+name = "DeltaLog"
+version = "0.1.0"
+defaultTargets = ["DeltaLog", "Standalone"]
+
+[[require]]
+name = "mathlib"
+path = "/opt/mathlib"
+
+[[lean_lib]]
+name = "DeltaLog"
+roots = [
+  "DeltaLog.DeltaLogicBase",
+  "DeltaLog.ImproveModel",
+  "DeltaLog.DLHilbertian",
+  "DeltaLog.DLModalDynamic",
+  "DeltaLog.DLSpectralALM",
+  "DeltaLog.DLForcingNames",
+  "DeltaLog.DLNonTrivialModel",
+  "DeltaLog.DLQuantumComplete"
+]
+
+[[lean_lib]]
+name = "Standalone"
+roots = ["Standalone.PDLFiniteCompleteness"]
