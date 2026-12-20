@@ -11,13 +11,14 @@ This repository contains the Lean 4 formalization and the publication series for
 
 The theoretical programme is structured as a four-part paper series, together with a standalone Propositional Dynamic Logic paper and the three-volume monograph. The papers and monograph are available in the repository; the Lean 4 sources are compiled in `DeltaLog/` and `Standalone/`.
 
-- **Paper I (Available):** `Papers CH (pdf)/Delta_Logic_CH_Lean4_revised.pdf` — *Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026); LaTeX source in `Papers_CH_TeX/Delta_Logic_CH_Lean4_revised.tex`.
-- **Paper II (Forthcoming):** `Papers CH (pdf)/Paper2_DeltaMLD.pdf` — *Dynamic Modal Logic of Iterated Forcing ($\Delta\mathrm{ML\text{-}D}$): Quantitative Asymptotic Modalities, Transitive $\mathrm{ZFC}$ Models, and Internal Lévy Collapse in Lean 4*; LaTeX source in `Papers_CH_TeX/Paper2_DeltaMLD.tex`.
-- **Paper III (Forthcoming):** `Papers CH (pdf)/Paper3_DeltaALM.pdf` — *Analytic Layer of $\Delta$-Logic ($\Delta\text{-ALM}$): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*; LaTeX source in `Papers_CH_TeX/Paper3_DeltaALM.tex`.
-- **Paper IV (Forthcoming):** `Papers CH (pdf)/Paper4_DeltaQL.pdf` — *Finite- and Infinite-Dimensional $\Delta$-Quantum Logic: Chiral Hierarchy ($3 \times 3$ to $n \times n$), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*; LaTeX source in `Papers_CH_TeX/Paper4_DeltaQL.tex`.
-- **Standalone PDL Paper (Available):** `Papers CH (pdf)/Paper_PDL_FiniteCompleteness.pdf` — *Constructive Finite-Closure Canonical Completeness for Propositional Dynamic Logic with a Global Invariance Modality in Lean 4* (20 December 2026); LaTeX source in `Papers_CH_TeX/Paper_PDL_FiniteCompleteness.tex`. The corresponding standalone Lean 4 artifact is `Standalone/PDLFiniteCompleteness.lean`.
-- **Monograph:** `Monografia_DeltaLogica/` — three-volume Italian monograph (Volumes I--III) with LaTeX sources, appendices, and compiled volumes.
-- **Tau Ceti Roadmap:** `Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md` — roadmap connecting finite-closure PDL completeness to the modal logic of forcing and quantitative measure invariance.
+* **Paper I (Available):** [`papers/Continuum Hypothesis/Paper1_DeltaLogic_CH.pdf`](papers/Continuum%20Hypothesis/Paper1_DeltaLogic_CH.pdf) — *Formalizing Δ-Dynamical Set Theory and Δ-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
+* **Paper II (Forthcoming — after 2nd revision):** `papers/Delta-MLD/Paper2_DeltaMLD.pdf` *(planned)* — *Dynamic Modal Logic of Iterated Forcing (ΔML-D): Segerberg Calculus, Quantitative Modalities, and Transitive ZFC Models in Lean 4*.
+* **Paper III (Forthcoming — after 2nd revision):** `papers/Delta-ALM/Paper3_DeltaALM.pdf` *(planned)* — *Analytic Layer of Δ-Logic (Δ-ALM): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*.
+* **Paper IV (Forthcoming — after 2nd revision):** `papers/Delta-QL/Paper4_DeltaQL.pdf` *(planned)* — *Finite- and Infinite-Dimensional Δ-Quantum Logic: Chiral Hierarchy (3 × 3 to n × n), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*.
+* **Standalone PDL Paper (Available):** [`papers/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.pdf`](papers/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.pdf) — *Constructive Finite-Closure Canonical Completeness for Propositional Dynamic Logic with a Global Invariance Modality in Lean 4* (20 December 2026); The corresponding standalone Lean 4 artifact is [`Standalone/PDLFiniteCompleteness.lean`](Standalone/PDLFiniteCompleteness.lean).
+* **Monograph (Forthcoming — after 2nd revision):** `Monografia_DeltaLogica/` *(planned)* — three-volume Italian monograph (*Fondamenti e Sviluppi della Δ-Logica*, Volumes I–III) with LaTeX sources, appendices, and compiled volumes.
+* **Tau Ceti Roadmap ( Forthcoming soon ):** [`Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md`](Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md) — roadmap connecting finite-closure PDL completeness to the modal logic of forcing and quantitative measure invariance.
+
 
 ## Core Mathematical Architecture
 
