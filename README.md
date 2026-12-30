@@ -8,20 +8,16 @@ This repository contains the Lean 4 formalization and the publication series for
 
 ## Staged Publication Roadmap
 
-The theoretical programme is structured as a four-part paper series, two standalone papers on classical modal completeness, and a three-volume Italian monograph. All available papers are in `papers/`, while the Lean 4 verification artifacts are organized into two distinct foundational layers:
+The theoretical programme is structured as a four-part paper series, two standalone papers on classical modal completeness, and a three-volume Italian monograph. All available papers are in `papers/`:
 
 * **`DeltaLog/` (Meta-theoretic $\Delta$-Logic in $\mathrm{MK}$ + dynamical/chiral axioms):** Formalizes the $\Delta$-Logic meta-theory over Morse–Kelley class theory ($\mathrm{MK}$) enriched with the three dynamical multiverse axioms ($\mathrm{ARA}$, $\mathrm{AIR}$, $\mathrm{ADF}$), Birkhoff ergodic attractors, spectral/entropic analysis, and the non-commutative Weyl/chiral selection of the Continuum Hypothesis ($\mathrm{CH}$).
-* **`Standalone/` (Pure ZFC / classical modal & forcing-logic theorems):** Self-contained, Mathlib-only modules proving standard results without $\Delta$-Logic axioms—specifically finite-closure canonical completeness for Propositional Dynamic Logic (`Standalone/PDLFiniteCompleteness.lean`) and $\mathrm{S4.2}$ finite-model completeness via rooted filtration together with button–switch–ratchet combinatorics for Hamkins–Löwe forcing modal logic (`Standalone/HamkinsLoweModal.lean`).
 
 
 * **Paper I (Available):** [`papers/Continuum Hypothesis/Paper1_DeltaLogic_CH.pdf`](papers/Continuum%20Hypothesis/Paper1_DeltaLogic_CH.pdf) — *Formalizing Δ-Dynamical Set Theory and Δ-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026).
 * **Paper II (Forthcoming — after 2nd revision):** `papers/Delta-MLD/Paper2_DeltaMLD.pdf` *(planned)* — *Dynamic Modal Logic of Iterated Forcing (ΔML-D): Segerberg Calculus, Quantitative Modalities, and Transitive ZFC Models in Lean 4*.
 * **Paper III (Forthcoming — after 2nd revision):** `papers/Delta-ALM/Paper3_DeltaALM.pdf` *(planned)* — *Analytic Layer of Δ-Logic (Δ-ALM): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*.
 * **Paper IV (Forthcoming — after 2nd revision):** `papers/Delta-QL/Paper4_DeltaQL.pdf` *(planned)* — *Finite- and Infinite-Dimensional Δ-Quantum Logic: Chiral Hierarchy (3 × 3 to n × n), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*.
-* **Standalone PDL Paper (Available):** [`papers/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.pdf`](papers/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.pdf) — *Constructive Finite-Closure Canonical Completeness for Propositional Dynamic Logic with a Global Invariance Modality in Lean 4* (20 December 2026); The corresponding standalone Lean 4 artifact is [`Standalone/PDLFiniteCompleteness.lean`](Standalone/PDLFiniteCompleteness.lean).
-* **Standalone Hamkins–Löwe S4.2 Paper (Available):** [`papers/Hamkins-Löwe-Forcing-Modal-Logic/Paper_HamkinsLowe_S42.pdf`](papers/Hamkins-L%C3%B6we-Forcing-Modal-Logic/Paper_HamkinsLowe_S42.pdf) — *Constructive Finite-Model Completeness for S4.2 and Modal Button–Switch Combinatorics in Lean 4* (20 December 2026); the corresponding standalone Lean 4 artifact is [`Standalone/HamkinsLoweModal.lean`](Standalone/HamkinsLoweModal.lean).
 * **Monograph (Forthcoming — after 2nd revision):** `Monografia_DeltaLogica/` *(planned)* — three-volume Italian monograph (*Fondamenti e Sviluppi della Δ-Logica*, Volumes I–III) with LaTeX sources, appendices, and compiled volumes.
-* **Tau Ceti Roadmaps (Pending review):** [`Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md`](Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md) (PDL finite-closure completeness) and [`Roadmaps/TauCeti_Roadmap_Hamkins_Lowe_S42.md`](Roadmaps/TauCeti_Roadmap_Hamkins_Lowe_S42.md) (Hamkins–Löwe S4.2 modal logic of forcing and ergodic trajectory invariance).
 
 ## Core Mathematical Architecture
 
@@ -81,8 +77,7 @@ The `DeltaLog/` directory contains eight compiling Lean 4 modules, and `Standalo
 | `DeltaLog/DLSpectralALM.lean` | Analytic layer: Lebesgue decomposition, spectrum–atom equivalence, Shannon entropy, non-reconstructibility, and two-state Markov chains. |
 | `DeltaLog/DLHilbertian.lean` | Infinite-dimensional Weyl forcing systems, `weyl_chi_selfAdjoint`, bounded spectral projectors, Baire-space Koopman lifting, dephasing, Lindblad generator, and HoTT transport. |
 | `DeltaLog/DLQuantumComplete.lean` | Finite-dimensional Weyl obstruction, concrete clock-and-shift `WeylForcingSystem`, full $2 \times 2$ Lindblad evolution/master equation, and the strict unitary category `UnitaryHilbertCat` with its functor to type equivalences. |
-| `Standalone/PDLFiniteCompleteness.lean` | Pure Mathlib4 propositional dynamic logic with Kleene star and a global invariance modality: syntax, relational Kripke semantics, Segerberg soundness, finite Fischer–Ladner closure, finite-support Lindenbaum extension, canonical truth lemma, and finite canonical completeness (`flClosure_complete`). |
-| `Standalone/HamkinsLoweModal.lean` | Pure Mathlib4 S4.2 forcing modal logic (`namespace HamkinsLoweModal`, 1,252 lines): Kripke semantics, S4.2 Hilbert calculus and soundness (`s42_soundness`), global canonical model, rooted finite truth-code filtration (`RootedFiltration.finite_countermodel`), finite-model completeness (`s42_finite_completeness`), button permanence (`button_permanence_box`), switch-versus-button separation (`switch_not_button`), and the two-world CH switch frame (`CHSwitchFrame_isS42`, `switch_realization_two_world`). |
+
 
 ### Local Build Instructions
 
@@ -119,4 +114,4 @@ The Italian PDFs in `Drafts_Italian/` are early conceptual drafts of the program
 - **Papers, monographs, and roadmaps** (`.pdf`, `.tex`, `Roadmaps/`): **CC BY 4.0** — see [`LICENSE-DOCS`](LICENSE-DOCS).
 - **Official citation:** use [`CITATION.cff`](CITATION.cff) or cite the Zenodo archive at DOI [10.5281/zenodo.25245847](https://doi.org/10.5281/zenodo.25245847).
 
-The repository contains the $\Delta$-Logic series (Papers I--IV, the three-volume `Monografia_DeltaLogica/`, and the eight `DeltaLog/` Lean 4 modules) together with the standalone Propositional Dynamic Logic paper (`Papers CH (pdf)/Paper_PDL_FiniteCompleteness.pdf`) and its verified Lean 4 module (`Standalone/PDLFiniteCompleteness.lean`).
+The repository contains the $\Delta$-Logic series (Papers I--IV, the three-volume `Monografia_DeltaLogica/`, and the eight `DeltaLog/` Lean 4 modules)
